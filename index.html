@@ -28,7 +28,7 @@ h2{font-size:21px;margin-bottom:14px;font-weight:800}h3{font-size:16px;font-weig
 #wave{color:var(--bandInk);position:absolute;right:0;top:0;height:100%;width:min(55vw,640px);pointer-events:none}
 .wrap{max-width:1100px;margin:0 auto;position:relative}
 .brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:12px}.logo>svg{width:58px;height:58px;flex:none}.duck{display:block;flex:none}.duckmsg{display:flex;align-items:center;gap:12px}.dday{position:relative}.ddDuck{position:absolute;right:18px;top:14px}@media(max-width:600px){.ddDuck .duck{width:60px;height:68px}}
+.logo{display:flex;align-items:center;gap:12px}.logo>svg{width:58px;height:58px;flex:none}.duck{display:block;flex:none}.duckmsg{display:flex;align-items:center;gap:12px}.dday{position:relative}
 .brand h1{font-size:clamp(28px,4.4vw,40px);font-weight:800;letter-spacing:-.02em}
 .logo .sub{display:block;font-size:14px;font-weight:600;opacity:.75;margin-top:2px}
 .chip{font-size:13px;font-weight:600;padding:5px 12px;border-radius:99px;background:color-mix(in srgb,var(--bandInk) 10%,transparent);white-space:nowrap}
@@ -141,7 +141,7 @@ ul.tips{margin:0;padding-left:1.2em}ul.tips li{margin:6px 0}
 .item summary .q{flex:1 1 160px;font-weight:500}.item summary{flex-wrap:wrap}
 .item .body{padding:0 14px 14px}
 .ans{white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:12px}
-.topics{display:flex;flex-wrap:wrap;gap:8px}
+.topics{display:flex;flex-wrap:wrap;gap:8px}#tpick{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}.tpx{min-height:36px;padding:4px 14px}.tplab{font-size:13px;font-weight:700;color:var(--mut);margin:14px 0 8px}.tchips{display:flex;flex-wrap:wrap;gap:8px}.tchip{min-height:40px;padding:6px 14px;border-radius:99px;font-weight:600;display:inline-flex;gap:6px;align-items:center}.tchip small{font-weight:500;color:var(--mut);font-size:12px}.tchip.on{background:var(--band);color:var(--bandInk);border-color:transparent}.tchip.on small{color:inherit;opacity:.75}.mode.sel{outline:2px solid var(--coral);outline-offset:-2px}#tpList{margin-top:16px;scroll-margin-top:12px}#tpList:empty{display:none}.tqhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.tqs{display:grid;gap:8px}.tq{display:grid;grid-template-columns:78px 1fr auto;gap:12px;align-items:center;text-align:left;padding:12px 14px;font-weight:400;width:100%}.tq .cat{justify-self:start;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}.tq .qq{font-size:14.5px;line-height:1.45}.tq .meta{font-size:12px;color:var(--mut);white-space:nowrap;display:flex;gap:6px;align-items:center}.tq .meta .lv{font-size:12px;padding:2px 6px}@media(max-width:600px){.tq{grid-template-columns:1fr auto;gap:6px 10px;padding:11px 12px}.tq .cat{justify-self:start}.tq .qq{grid-column:1/-1;grid-row:2}.tchip{min-height:38px;padding:5px 12px}}
 .topics label{display:flex;align-items:center;gap:6px;font-weight:500;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:6px 14px;margin:0;min-height:40px;cursor:pointer}
 .empty{padding:28px;text-align:center;color:var(--mut)}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
@@ -199,7 +199,7 @@ ul.tips{margin:0;padding-left:1.2em}ul.tips li{margin:6px 0}
 
 <section class="view" id="v-today">
  <div class="hero">
-  <div class="panel dday"><div class="ddDuck" id="ddDuck"></div>
+  <div class="panel dday">
    <p class="mut small" id="examLabel">시험일을 정하면 D-day가 표시됩니다</p>
    <div class="num" id="dday">D-?</div>
    <div class="stats">
@@ -239,10 +239,16 @@ ul.tips{margin:0;padding-left:1.2em}ul.tips li{margin:6px 0}
  <div class="panel" id="pick">
   <div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:6px"><h2 style="margin:0">연습 방식 고르기</h2><span id="pickDuck"></span></div>
   <div class="modes">
-   <button class="mode" data-m="one"><strong>랜덤 1문항</strong><span>아무 유형이나 한 문제</span></button>
-   <button class="mode" data-m="combo"><strong>콤보 3문항</strong><span>설문 주제 하나로 묘사 → 루틴 → 경험</span></button>
+   <button class="mode" data-m="topic"><strong>주제별 문항</strong><span>주제 고르고 원하는 질문에 답하기</span></button>
+   <button class="mode" data-m="combo"><strong>콤보 3문항</strong><span>주제 골라 묘사 → 루틴 → 경험</span></button>
    <button class="mode" data-m="rp"><strong>롤플레이 세트</strong><span>질문하기 → 문제 해결 → 관련 경험</span></button>
    <button class="mode" data-m="mock"><strong>연습 모의고사 15문항</strong><span>시험 순서대로, 질문 보면서 연습</span></button>
+  </div>
+  <div id="tpick" hidden>
+   <div class="row" style="justify-content:space-between;align-items:center"><h3 id="tpTitle" style="margin:0">주제 고르기</h3><button id="tpClose" class="tpx">닫기</button></div>
+   <p class="tplab">내 서베이 주제</p><div class="tchips" id="tpMine"></div>
+   <p class="tplab">그 밖의 주제 · 돌발</p><div class="tchips" id="tpOther"></div>
+   <div id="tpList"></div>
   </div>
   <div class="row" style="margin-top:14px"><label style="margin:0;display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="hideQ" style="min-height:0"> 실전 모드: 질문 텍스트 가리기 (듣고만 답하기)</label></div>
  </div>
@@ -654,7 +660,7 @@ const weakest=()=>{const m=catCount(),key=c=>m[c]<2?m[c]-100:(catLevel(c)?lvIdx(
 
 function renderToday(){
  const tk=dkey(),todayN=answers.filter(a=>a.day===tk).length;
- $('#sToday').textContent=todayN+'/'+profile.goal;{const md=todayN>=profile.goal?'happy':'base';const dd=$('#ddDuck');if(dd.dataset.m!==md){dd.dataset.m=md;dd.innerHTML=duck(md,{size:84,bare:md==='base'});dd.title=md==='happy'?'오늘 목표 달성!':''}}$('#sStreak').textContent=streak();$('#sTotal').textContent=answers.length;
+ $('#sToday').textContent=todayN+'/'+profile.goal;$('#sStreak').textContent=streak();$('#sTotal').textContent=answers.length;
  if(profile.examDate){const [y,m,d]=profile.examDate.split('-').map(Number);const t=new Date();t.setHours(0,0,0,0);const diff=Math.round((new Date(y,m-1,d)-t)/864e5);
   $('#dday').textContent=diff>0?'D-'+diff:diff===0?'D-DAY':'D+'+(-diff);$('#examLabel').textContent=`시험일 ${y}년 ${m}월 ${d}일 · 목표 IH~AL`;
  }else{$('#dday').textContent='D-?';$('#examLabel').textContent='My Info → Settings에서 시험일을 정하면 D-day가 표시돼요'}
@@ -697,7 +703,7 @@ function renderPlan(){if(typeof renderDrive==='function')renderDrive();
  $('#pDate').value=profile.examDate||'';$('#pGoal').value=profile.goal;$('#pRate').value=String(profile.rate);
  $('#topics').innerHTML=SURVEY.map(t=>`<label><input type="checkbox" value="${esc(t)}" ${profile.topics.includes(t)?'checked':''} style="min-height:0"> ${esc(t)}</label>`).join('');
 }
-function render(){renderToday();renderScripts();if(typeof renderMocks==='function'){renderMocks();renderReport()}}
+function render(){renderToday();renderScripts();if(typeof renderMocks==='function'){renderMocks();renderReport()}if(typeof renderTp==='function')renderTp()}
 function renderAll(){render();renderStories()}
 
 /* ---------- question sets ---------- */
@@ -707,7 +713,6 @@ function combo(t){t=t||pick(topicsOn());const r=[pick(of('묘사',t)),pick([...o
 function rpSet(){const ask=QB.filter(x=>x.c==='롤플레이'&&/ask three/.test(x.q)),fix=QB.filter(x=>x.c==='롤플레이'&&!/ask three/.test(x.q));const f=pick(fix);return[pick(ask),f,pick(of('과거경험',f.t).length?of('과거경험',f.t):of('과거경험'))]}
 function surprise(){const off=SURVEY.filter(t=>!topicsOn().includes(t));return off.length&&Math.random()<.4?combo(pick(off)):shuffle(of('돌발')).slice(0,3)}
 function build(m){
- if(m==='one')return{name:'랜덤 1문항',qs:[pick(QB.filter(x=>x.c!=='자기소개'))]};
  if(m==='combo'){const t=pick(topicsOn());return{name:`콤보 · ${t}`,qs:combo(t)}}
  if(m==='rp')return{name:'롤플레이 세트',qs:rpSet()};
  if(m==='weak'){const w=weakest();const pool=shuffle(of(w)).slice(0,3);return{name:`오늘의 미션 · ${w}`,qs:pool}}
@@ -775,14 +780,14 @@ $('#skip').onclick=async()=>{await stopAll();next()};
 $('#quit').onclick=async()=>{await stopAll();if(S&&S.exam){finishExam();return}S=null;$('#booth').hidden=true;$('#pick').hidden=false;if(setIds.length)showResult()};
 function next(){if(S.exam){if(S.i===6&&!S.exam.adj){examAdjust();return}if(S.i>=S.qs.length-1||S.exam.over){finishExam();return}}if(S.i<S.qs.length-1){S.i++;showQ()}else{const n=setIds.length;S=null;$('#booth').hidden=true;$('#pick').hidden=false;if(n)showResult()}}
 $('#save').onclick=async()=>{
- if(S.done){startSet(build('one'));return}
+ if(S.done){if(S.topic){const L=tpQs(S.topic),k=L.findIndex(x=>x.id===S.qs[0].id),nx=L[(k+1)%L.length];startSet({name:`${nx.t||nx.c} · ${nx.c}`,qs:[nx],topic:S.topic});return}S=null;$('#booth').hidden=true;$('#pick').hidden=false;renderTp();return}
  const b=$('#save');b.disabled=true;await stopAll();b.disabled=false;
  const q=S.qs[S.i],text=$('#ans').value.trim();if(!text){if(S.exam){toast('받아 적힌 답변이 없어 이 문항은 무응답으로 넘어가요');next();return}toast('받아 적힌 답변이 없어요');return}
  const now=new Date(),a={id:'a'+now.getTime()+Math.floor(Math.random()*1e3),qid:q.id,q:q.q,c:q.c,t:q.t,text,secs,words:words(text),
   pauses:{n:pauses.length,max:pauses.length?Math.max(...pauses):0,mic:!!dict},day:dkey(now),at:now.getTime(),fb:null};if(S.exam)a.mock=S.exam.id;
  await putAnswer(a);setIds.push(a.id);
  if(sample)enqueue(a.id);
- if(S.qs.length===1){$('#lastFb').innerHTML=sample?`<div class="fb mut duckmsg">${duck('think',{size:46})}<span>채점 중… (10~30초)</span></div>`:'<div class="fb mut">저장했어요. 이 환경에선 AI 채점을 쓸 수 없어요.</div>';watchId=a.id;S.done=true;$('#save').textContent='새 문제';renderQueue()}
+ if(S.qs.length===1){$('#lastFb').innerHTML=sample?`<div class="fb mut duckmsg">${duck('think',{size:46})}<span>채점 중… (10~30초)</span></div>`:'<div class="fb mut">저장했어요. 이 환경에선 AI 채점을 쓸 수 없어요.</div>';watchId=a.id;S.done=true;$('#save').textContent=S.topic?'다음 질문 →':'목록으로';renderQueue()}
  else{if(!S.exam)toast(sample?'저장했어요 · 뒤에서 채점 중':'저장했어요');next()}
 };
 let watchId=null;
@@ -848,7 +853,32 @@ $('#list').addEventListener('click',e=>{const b=e.target.closest('button[data-ac
  if(b.dataset.act==='redo'){const q=QB.find(x=>x.id===a.qid)||{id:a.qid,q:a.q,c:a.c,t:a.t};startSet({name:'다시 풀기',qs:[q]})}});
 $('#search').addEventListener('input',renderScripts);$('#fCat').addEventListener('change',renderScripts);
 $('#fCat').innerHTML+=CATS.map(c=>`<option>${c}</option>`).join('');
-document.querySelectorAll('#pick .mode').forEach(b=>b.onclick=()=>{if(S&&S.exam){toast('실전 모의고사 중이에요. 끝내거나 그만한 뒤에 연습하세요');location.hash='exam';return}startSet(build(b.dataset.m))});
+const exBusy=()=>{if(S&&S.exam){toast('실전 모의고사 중이에요. 끝내거나 그만한 뒤에 연습하세요');location.hash='exam';return true}return false};
+document.querySelectorAll('#pick .mode').forEach(b=>b.onclick=()=>{if(exBusy())return;const m=b.dataset.m;if(m==='topic'||m==='combo'){openTp(m);return}closeTp();startSet(build(m))});
+/* ---------- topic picker ---------- */
+var TPM=null,TPT=null;const QORD=['자기소개','묘사','루틴','비교','과거경험','롤플레이','이슈','돌발'];
+const tpQs=t=>t==='자기소개'?of('자기소개'):QB.filter(x=>x.t===t).sort((a,b)=>QORD.indexOf(a.c)-QORD.indexOf(b.c));
+const tpDone=t=>{const ids=new Set(answers.map(a=>a.qid));return tpQs(t).filter(q=>ids.has(q.id)).length};
+function openTp(m){TPM=m;document.querySelectorAll('#pick .mode').forEach(b=>b.classList.toggle('sel',b.dataset.m===m));$('#tpick').hidden=false;renderTp();$('#tpick').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function closeTp(){TPM=null;$('#tpick').hidden=true;document.querySelectorAll('#pick .mode').forEach(b=>b.classList.remove('sel'))}
+function renderTp(){if(!TPM)return;const cb=TPM==='combo',mine=topicsOn();
+ const others=[...new Set(QB.map(x=>x.t).filter(t=>t&&!mine.includes(t)))].filter(t=>!cb||of('묘사',t).length);
+ $('#tpTitle').textContent=cb?'콤보로 연습할 주제':'주제 고르기';
+ const chip=t=>`<button class="tchip${!cb&&TPT===t?' on':''}" data-t="${esc(t)}">${esc(t)}${cb?'':` <small>${tpDone(t)}/${tpQs(t).length}</small>`}</button>`;
+ $('#tpMine').innerHTML=(cb?'<button class="tchip" data-t="*">아무 주제나</button>':chip('자기소개'))+mine.map(chip).join('');
+ $('#tpOther').innerHTML=others.map(chip).join('');
+ if(cb||!TPT){$('#tpList').innerHTML=cb?'':'<p class="small mut" style="margin:0">주제를 누르면 그 주제의 질문이 나와요.</p>';return}
+ const hide=$('#hideQ').checked,qs=tpQs(TPT);
+ const rows=qs.map((q,i)=>{const my=answers.filter(a=>a.qid===q.id).sort((a,b)=>b.at-a.at),lv=my.find(a=>a.fb&&a.fb.level);
+  return `<button class="tq" data-q="${q.id}"><span class="cat">${esc(q.c)}</span><span class="qq">${hide?`<span class="mut">질문 ${i+1} · 듣고 답하기</span>`:esc(q.q)}</span><span class="meta">${my.length?`${my.length}회${lv?` <span class="lv ${esc(lv.fb.level)}">${esc(lv.fb.level)}</span>`:''}`:'아직 안 함'}</span></button>`}).join('');
+ $('#tpList').innerHTML=`<div class="tqhead"><b>${esc(TPT)} · ${qs.length}문항</b>${of('묘사',TPT).length?'<button id="tpCombo">이 주제로 콤보 3문항</button>':''}</div><div class="tqs">${rows}</div>`}
+$('#tpick').addEventListener('click',e=>{const c=e.target.closest('.tchip');if(c){if(exBusy())return;const t=c.dataset.t;
+  if(TPM==='combo'){const tt=t==='*'?pick(topicsOn()):t;startSet({name:`콤보 · ${tt}`,qs:combo(tt)});return}
+  TPT=TPT===t?null:t;renderTp();if(TPT)$('#tpList').scrollIntoView({behavior:'smooth',block:'start'});return}
+ const q=e.target.closest('.tq');if(q){if(exBusy())return;const x=QB.find(y=>y.id===q.dataset.q);if(x)startSet({name:`${x.t||x.c} · ${x.c}`,qs:[x],topic:TPT});return}
+ if(e.target.closest('#tpCombo')){if(exBusy())return;startSet({name:`콤보 · ${TPT}`,qs:combo(TPT)});return}
+ if(e.target.closest('#tpClose'))closeTp()});
+$('#hideQ').addEventListener('change',renderTp);
 $('#mission').onclick=()=>startSet(build('weak'));
 $('#pGuk').onclick=()=>{document.querySelectorAll('#topics input').forEach(i=>i.checked=GUKRUL.includes(i.value))};
 $('#pSave').onclick=async()=>{
