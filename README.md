@@ -2,6 +2,8 @@
 
 IH~AL까지, 내 이야기로 말하기. 질문을 듣고 영어로 말하면 받아 적고, 유형별·항목별로 내 수준을 보여주는 OPIc 연습 앱.
 
+**웹앱 주소: https://wsujy.github.io/duck-opic/**
+
 한 개의 `index.html`이 두 곳에서 그대로 돌아갑니다.
 
 | | Claude 아티팩트 | 웹앱(PWA, 이 저장소) |
