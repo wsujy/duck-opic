@@ -563,30 +563,35 @@ var GA=[
 var star=(x,y,r,c)=>`<path d="M${x} ${y-r}l${r*.3} ${r*.7} ${r*.7} ${r*.3}-${r*.7} ${r*.3}-${r*.3} ${r*.7}-${r*.3}-${r*.7}-${r*.7}-${r*.3} ${r*.7}-${r*.3}z" fill="${c}"/>`;
 var GS=[
  {id:'s_gull',t:'부산의 지배자',n:'갈매기',josa:'가',body:'#ffffff',line:'#25313d',eye:'#25313d',feet:'#ffcf3a',badge:'#25313d',theme:{band:'#cfe9f6',bandD:'#14374a',coral:'#2389c2',coralD:'#5cc0ee',bg:'#f4fbff'},
+  fc:(m,LE,E)=>(m==='happy'?`<path d="M77 52q7 5 14 0M109 52q7 5 14 0" fill="none" ${LE} stroke-width="4"/>`:`<circle cx="85" cy="52" r="4.2" fill="${E}"/><circle cx="117" cy="52" r="4.2" fill="${E}"/><path d="M77 48h15M108 48h15" ${LE} stroke-width="4"/>`)+`<path d="M73 38l18 7M127 38l-18 7" ${LE} stroke-width="5"/>`,
   bk:L=>`<path d="M84 61q16-8 32 0q-2 9-10 14q-7 3-6-4q-9-1-16-10z" fill="#ffcf3a" ${L} stroke-width="4"/><circle cx="104" cy="69" r="2.6" fill="#e2453b"/>`,
   deco:()=>`<path d="M38 118q-8 32 20 56q-6-32 8-56z" fill="#b9c4ce"/><path d="M162 118q8 32-20 56q6-32-8-56z" fill="#b9c4ce"/><path d="M50 170l8 6M150 170l-8 6" stroke="#25313d" stroke-width="4" stroke-linecap="round"/>`},
  {id:'s_crow',t:'골목의 천재',n:'까마귀',josa:'가',body:'#2c2e3b',line:'#0d0e14',eye:'#ffffff',feet:'#3d4050',badge:'#d8d4e6',theme:{band:'#dcd8ea',bandD:'#24203a',coral:'#5a4b8c',coralD:'#a594e6',bg:'#f8f7fc'},
+  fc:(m,LE,E)=>(m==='happy'?`<path d="M78 51q6-6 12 0M110 51q6-6 12 0" fill="none" ${LE} stroke-width="4"/>`:`<path d="M75 49h18q-9 9-18 0z" fill="#fff"/><path d="M107 49h18q-9 9-18 0z" fill="#fff"/><circle cx="89" cy="51" r="3" fill="#0d0e14"/><circle cx="121" cy="51" r="3" fill="#0d0e14"/>`)+`<path d="M74 39q8-8 17-2" fill="none" ${LE} stroke-width="4"/><path d="M109 42l16-1" ${LE} stroke-width="4"/>`,
   bk:L=>`<path d="M84 60q16-7 32 0l-14 20q-2 2-4 0z" fill="#4a4e60" ${L} stroke-width="4"/>`,
-  deco:()=>`<path d="M70 120q20-14 46-8M64 140q26-14 60-6" fill="none" stroke="#5d6a9c" stroke-width="4" stroke-linecap="round" opacity=".8"/><circle cx="82" cy="48" r="1.6" fill="#2c2e3b"/><circle cx="114" cy="48" r="1.6" fill="#2c2e3b"/>`},
+  deco:()=>`<path d="M70 120q20-14 46-8M64 140q26-14 60-6" fill="none" stroke="#5d6a9c" stroke-width="4" stroke-linecap="round" opacity=".8"/>`},
  {id:'s_pigeon',t:'광장의 터줏대감',n:'비둘기',josa:'가',body:'#b8c1d4',line:'#2a3042',eye:'#2a3042',feet:'#e2758a',badge:'#2a3042',theme:{band:'#d5e2e6',bandD:'#1d3438',coral:'#3a8f86',coralD:'#6fd0c4',bg:'#f5f9fa'},
+  fc:(m,LE,E)=>`<circle cx="84" cy="50" r="7" fill="#f39a3c" stroke="${E}" stroke-width="2.5"/><circle cx="116" cy="50" r="7" fill="#f39a3c" stroke="${E}" stroke-width="2.5"/><circle cx="81" cy="49" r="2.6" fill="${E}"/><circle cx="119" cy="52" r="2.6" fill="${E}"/>`,
   bk:L=>`<ellipse cx="100" cy="60" rx="8" ry="3.5" fill="#ffffff" ${L} stroke-width="3"/><path d="M90 63q10-4 20 0l-10 12z" fill="#3a3f52" ${L} stroke-width="3.5"/>`,
   deco:()=>`<path d="M60 84q40 22 80 0l5 12q-45 26-90 0z" fill="#58ad8e"/><path d="M62 92q38 20 76 0l3 6q-41 22-82 0z" fill="#8f6bb8" opacity=".8"/><path d="M42 136l22 6M44 150l22 4M158 136l-22 6M156 150l-22 4" stroke="#6f7891" stroke-width="5" stroke-linecap="round"/>`},
  {id:'s_chicken',t:'새벽 5시의 알람',n:'닭',josa:'이',body:'#fffdf6',line:'#3a2414',eye:'#3a2414',feet:'#f5b041',badge:'#3a2414',noTuft:true,theme:{band:'#ffdcc8',bandD:'#4a2416',coral:'#d9482b',coralD:'#ff8a6a',bg:'#fff8f4'},
   head:L=>`<path d="M80 26q-4-16 8-16q2-12 13-7q9-8 15 3q12 0 6 20z" fill="#e2453b" ${L} stroke-width="4"/>`,
+  fc:(m,LE,E)=>`<circle cx="84" cy="49" r="8" fill="#fff" stroke="${E}" stroke-width="3"/><circle cx="116" cy="49" r="8" fill="#fff" stroke="${E}" stroke-width="3"/><circle cx="84" cy="49" r="1.8" fill="${E}"/><circle cx="116" cy="49" r="1.8" fill="${E}"/><path d="M77 46l3 1M78 53l3-1M123 46l-3 1M122 53l-3-1" stroke="#e2453b" stroke-width="1.6" stroke-linecap="round"/>`,
   bk:L=>`<path d="M96 74q-3 15 5 16q7-2 3-16z" fill="#e2453b" ${L} stroke-width="3.5"/><path d="M88 60q12-6 24 0l-12 15z" fill="#f5b041" ${L} stroke-width="4"/>`,
   deco:()=>`<path d="M158 130q18-8 16 14q-6-6-14-4M160 146q16 0 10 16q-4-8-12-8" fill="#fffdf6" stroke="#3a2414" stroke-width="4" stroke-linejoin="round"/>`},
  {id:'s_eagle',t:'하늘의 제왕',n:'독수리',josa:'가',body:'#7a4a24',line:'#2a1a0c',eye:'#2a1a0c',feet:'#ffc72c',badge:'#2a1a0c',theme:{band:'#ecdcc0',bandD:'#3a2814',coral:'#9a5f22',coralD:'#e0a35a',bg:'#fdf9f2'},
+  fc:(m,LE,E)=>(m==='happy'?`<path d="M78 47h12M110 47h12" ${LE} stroke-width="4"/>`:`<circle cx="84" cy="46" r="5.5" fill="#ffc72c" stroke="${E}" stroke-width="2.5"/><circle cx="116" cy="46" r="5.5" fill="#ffc72c" stroke="${E}" stroke-width="2.5"/><circle cx="85" cy="47" r="2.4" fill="${E}"/><circle cx="115" cy="47" r="2.4" fill="${E}"/>`)+`<path d="M71 34l22 8M129 34l-22 8" ${LE} stroke-width="5.5"/>`,
   bk:L=>`<path d="M80 58q20-12 40 0q5 12-6 22q-1-9-12-9q-15 0-22-13z" fill="#ffc72c" ${L} stroke-width="4"/>`,
-  deco:L=>`<path d="M100 23C77 23 65 37 65 60C65 72 65 80 60 86q40 16 80 0C135 80 135 72 135 60C135 37 123 23 100 23Z" fill="#ffffff"/><path d="M73 40l19 8M127 40l-19 8" fill="none" stroke="#2a1a0c" stroke-width="5" stroke-linecap="round"/>`}
+  deco:L=>`<path d="M100 23C77 23 65 37 65 60C65 72 65 80 60 86q40 16 80 0C135 80 135 72 135 60C135 37 123 23 100 23Z" fill="#ffffff"/>`}
 ].map(x=>({...x,g:'S'}));
 var GALL=[...GS,...GA,...GB],GBY=Object.fromEntries(GALL.map(x=>[x.id,x]));
-function lookOf(eq){eq=eq||{};const s=eq.s&&GBY[eq.s];const lk={line:DK.N,body:DK.W,beak:DK.O,feet:DK.O,eye:DK.N,head:null,face:null,neck:null,sHead:null,deco:null,bk:null,noTuft:false};
- if(s){Object.assign(lk,{line:s.line,body:s.body,feet:s.feet,eye:s.eye,sHead:s.head||null,deco:s.deco,bk:s.bk,noTuft:!!s.noTuft})}else if(eq.color&&GBY[eq.color])lk.body=GBY[eq.color].color;
+function lookOf(eq){eq=eq||{};const s=eq.s&&GBY[eq.s];const lk={line:DK.N,body:DK.W,beak:DK.O,feet:DK.O,eye:DK.N,head:null,face:null,neck:null,sHead:null,deco:null,bk:null,fc:null,noTuft:false};
+ if(s){Object.assign(lk,{line:s.line,body:s.body,feet:s.feet,eye:s.eye,sHead:s.head||null,deco:s.deco,bk:s.bk,fc:s.fc||null,noTuft:!!s.noTuft})}else if(eq.color&&GBY[eq.color])lk.body=GBY[eq.color].color;
  ['head','face','neck'].forEach(k=>{if(eq[k]&&GBY[eq[k]])lk[k]=GBY[eq[k]].svg});return lk}
 function duck(mood='base',o={}){
  const lk=o.look||LOOK.lk||lookOf({}),N=lk.line,W=lk.body,O=lk.beak,E=lk.eye,C=DK.C,L=`stroke="${N}" stroke-linecap="round" stroke-linejoin="round"`,LE=`stroke="${E}" stroke-linecap="round" stroke-linejoin="round"`,f=o.filter||'dkRough';
  const dot=`<circle cx="84" cy="50" r="4" fill="${E}"/><circle cx="116" cy="50" r="4" fill="${E}"/>`;
- const eyes={base:dot,talk:dot,
+ const eyes=lk.fc?lk.fc(mood,LE,E):{base:dot,talk:dot,
   happy:`<path d="M78 52q6-8 12 0M110 52q6-8 12 0" fill="none" ${LE} stroke-width="4"/>`,
   think:`<path d="M78 50h11M111 50h11" fill="none" ${LE} stroke-width="4"/>`,
   wow:`<circle cx="84" cy="49" r="6" fill="none" ${LE} stroke-width="3.5"/><circle cx="116" cy="49" r="6" fill="none" ${LE} stroke-width="3.5"/><circle cx="84" cy="49" r="2.2" fill="${E}"/><circle cx="116" cy="49" r="2.2" fill="${E}"/>`}[mood];
@@ -603,7 +608,7 @@ function duck(mood='base',o={}){
  const FT=lk.feet||O,inner=`<g filter="url(#${f})"><path d="M58 182q-14 24 6 24h30q10-3 0-24z" fill="${FT}" ${L} stroke-width="5"/><path d="M106 182q-14 24 6 24h30q10-3 0-24z" fill="${FT}" ${L} stroke-width="5"/>
  <path d="M100 20C74 20 62 36 62 62C62 76 61 84 55 90C36 102 26 126 28 150C30 180 62 190 100 190C138 190 170 180 172 150C174 126 164 102 145 90C139 84 138 76 138 62C138 36 126 20 100 20Z" fill="${W}" ${L} stroke-width="6.5"/>
  ${lk.noTuft?'':`<path d="M96 20q-2-10 6-14q-2 6 2 12" fill="${W}" ${L} stroke-width="4.5"/>`}</g>${lk.deco?lk.deco(L):''}
- <ellipse cx="74" cy="66" rx="7" ry="4" fill="${C}" opacity=".35"/><ellipse cx="126" cy="66" rx="7" ry="4" fill="${C}" opacity=".35"/>${eyes}${beak}${hs}${neck}${face}${head}${extra}`;
+ ${lk.fc?'':`<ellipse cx="74" cy="66" rx="7" ry="4" fill="${C}" opacity=".35"/><ellipse cx="126" cy="66" rx="7" ry="4" fill="${C}" opacity=".35"/>`}${eyes}${beak}${hs}${neck}${face}${head}${extra}`;
  if(o.inner)return inner;
  const s=o.size||64,tall=!!head;return `<svg class="duck" width="${s}" height="${Math.round(s*(tall?226:210)/184)}" viewBox="8 ${tall?-14:2} 184 ${tall?226:210}" aria-hidden="true">${inner}</svg>`}
 function duckBadge(size,bg,id,withFilter){bg=bg||DK.N;id=id||'dkb';
