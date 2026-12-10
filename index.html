@@ -1036,7 +1036,7 @@ async function backup(auto){if(demo){if(!auto)demoBlock();return}
   renderDrive(c==='server_not_connected'?'Google Drive 커넥터가 연결되어 있지 않아요. claude.ai 설정 → 커넥터에서 연결해 주세요.':c==='not_granted'||c==='denied'?'Drive 사용이 허용되지 않았어요. 다시 누르면 허용 창이 떠요.':'백업에 실패했어요'+(e&&e.message?': '+e.message:'')+'. 잠시 후 다시 해 주세요.')}}
 function renderDrive(msg){
  const has=!!mcp;$('#dBtn').hidden=!has;$('#dAuto').closest('label').style.display=has?'flex':'none';$('#dAuto').checked=!!profile.autoBackup;$('#dBtn').disabled=backing;
- $('#fileBox').hidden=!useLocal;$('#dMsg').textContent=msg||(!has?(window.__oripickStandalone?'웹앱 버전에선 Drive 연동이 아직 없어요. 아래에서 기록을 파일로 보관하세요.':'이 화면에선 Drive 연동을 쓸 수 없어요. claude.ai에서 로그인한 채로 열어 주세요.'):profile.lastBackup?`마지막 백업: ${stamp(profile.lastBackup)}`:'아직 백업하지 않았어요.');
+ $('#fileBox').hidden=!(useLocal&&window.__oripickStandalone);$('#dMsg').textContent=msg||(!has?(window.__oripickStandalone?'웹앱 버전에선 Drive 연동이 아직 없어요. 아래에서 기록을 파일로 보관하세요.':'이 화면에선 Drive 연동을 쓸 수 없어요. claude.ai에서 로그인한 채로 열어 주세요.'):profile.lastBackup?`마지막 백업: ${stamp(profile.lastBackup)}`:'아직 백업하지 않았어요.');
  const tb=$('#dToday');if(tb)tb.textContent=has&&profile.lastBackup?`Drive 백업 ${stamp(profile.lastBackup)}`:'';}
 $('#dBtn').onclick=()=>backup(false);
 $('#expBtn').onclick=()=>{if(demo){toast('예시 모드에선 내보낼 수 없어요');return}const blob=new Blob([JSON.stringify({app:'oripick',v:1,at:Date.now(),answers,stories,drafts,mocks,profile},null,1)],{type:'application/json'});
