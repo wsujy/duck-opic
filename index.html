@@ -28,7 +28,7 @@ h2{font-size:21px;margin-bottom:14px;font-weight:800}h3{font-size:16px;font-weig
 #wave{color:var(--bandInk);position:absolute;right:0;top:0;height:100%;width:min(55vw,640px);pointer-events:none}
 .wrap{max-width:1100px;margin:0 auto;position:relative}
 .brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:12px}.logo>svg{width:58px;height:58px;flex:none}.duck{display:block;flex:none}.duckmsg{display:flex;align-items:center;gap:12px}.dday{position:relative}
+.logo{display:flex;align-items:center;gap:12px}.logo>svg{width:58px;height:58px;flex:none}.duck{display:block;flex:none}.duckmsg{display:flex;align-items:center;gap:12px}.dday{position:relative}#v-today .hero,#v-today .grid{align-items:start}#ltWelcome[hidden]{display:none}#ltWelcome{display:flex;gap:16px;align-items:center;margin-bottom:18px;background:var(--band);color:var(--bandInk);border-color:transparent}#ltWelcome h2{margin:0 0 4px}#ltWelcome p{margin:0;opacity:.85}.ltTop{display:flex;gap:16px;align-items:center}.ltLv{font:900 56px/1 'Outfit',sans-serif;color:var(--coral);margin:4px 0}.ltqs{display:grid;gap:6px;margin-top:10px}.ltq{display:grid;grid-template-columns:78px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.ltq .cat{justify-self:start;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--soft);border:1px solid var(--line)}.lth{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}@media(max-width:600px){#ltWelcome{flex-wrap:wrap}.ltLv{font-size:46px}.ltq{grid-template-columns:1fr auto}.ltq .small:nth-child(2){grid-column:1/-1;grid-row:2}}
 .brand h1{font-size:clamp(28px,4.4vw,40px);font-weight:800;letter-spacing:-.02em}
 .logo .sub{display:block;font-size:14px;font-weight:600;opacity:.75;margin-top:2px}
 .chip{font-size:13px;font-weight:600;padding:5px 12px;border-radius:99px;background:color-mix(in srgb,var(--bandInk) 10%,transparent);white-space:nowrap}
@@ -180,7 +180,7 @@ ul.tips{margin:0;padding-left:1.2em}ul.tips li{margin:6px 0}
  <path d="M96 20q-2-10 6-14q-2 6 2 12" fill="#ffffff" stroke="#1f1b27" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"/></g>
  <ellipse cx="74" cy="66" rx="7" ry="4" fill="#e27a64" opacity=".35"/><ellipse cx="126" cy="66" rx="7" ry="4" fill="#e27a64" opacity=".35"/><circle cx="84" cy="50" r="4" fill="#1f1b27"/><circle cx="116" cy="50" r="4" fill="#1f1b27"/><path d="M83 63q17-11 34 0q3 13-17 14q-20-1-17-14z" fill="#f5b041" stroke="#1f1b27" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"/></g></g></svg><div><h1>오리픽</h1><span class="sub">IH~AL까지, 내 이야기로 말하기</span></div></div><span id="sync" class="chip">불러오는 중…</span></div>
   <nav id="nav"><a href="#today" data-v="today"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span class="nt">Main</span></a><a href="#practice" data-v="practice"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span class="nt">Practice</span></a><button type="button" class="navmore" id="moreBtn" popovertarget="moreMenu" aria-haspopup="menu"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span class="nt">My Info</span> <span class="car" aria-hidden="true">▾</span></button><a href="#exam" data-v="exam" class="extab"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span class="nt">Real Test</span></a></nav>
-  <div id="moreMenu" popover class="menu"><a href="#stories" data-v="stories">My Stories</a><a href="#scripts" data-v="scripts">My Scripts</a><a href="#plan" data-v="plan">Settings</a></div>
+  <div id="moreMenu" popover class="menu"><a href="#level" data-v="level">Level Test</a><a href="#stories" data-v="stories">My Stories</a><a href="#scripts" data-v="scripts">My Scripts</a><a href="#plan" data-v="plan">Settings</a></div>
  </div>
 </header>
 <main class="band"><div class="wrap">
@@ -198,6 +198,7 @@ ul.tips{margin:0;padding-left:1.2em}ul.tips li{margin:6px 0}
 </div>
 
 <section class="view" id="v-today">
+ <div class="panel" id="ltWelcome" hidden><span id="ltDuck"></span><div style="flex:1;min-width:200px"><h2>처음이라면 레벨 테스트부터!</h2><p class="small">5문항 · 약 10분이면 지금 수준을 알려주고, 거기 맞는 목표와 하루 연습량을 정해줘요.</p></div><div class="row"><button class="pri" id="ltGo">레벨 테스트 시작</button><button id="ltLater">나중에 할게요</button></div></div>
  <div class="hero">
   <div class="panel dday">
    <p class="mut small" id="examLabel">시험일을 정하면 D-day가 표시됩니다</p>
@@ -396,6 +397,17 @@ ul.tips{margin:0;padding-left:1.2em}ul.tips li{margin:6px 0}
   <div class="row"><input id="search" type="search" placeholder="질문·답변 검색" style="flex:1 1 220px"><select id="fCat"><option value="">모든 유형</option></select></div>
  </div>
  <div id="list"></div>
+</section>
+
+<section class="view" id="v-level">
+ <div class="panel">
+  <h2>Level Test</h2>
+  <p class="small mut" style="margin:0 0 4px">자기소개 → 묘사 → 루틴 → 과거경험 → 롤플레이, 5문항에 답하면 지금 수준과 추천 목표를 알려줘요. 약 10분 걸려요.</p>
+  <p class="small mut" id="ltMeth" style="margin:0 0 14px"></p>
+  <button class="pri" id="ltStart">레벨 테스트 시작</button>
+ </div>
+ <div class="panel" id="ltRes" hidden></div>
+ <div class="panel"><h2>지난 결과</h2><div id="ltHist"></div></div>
 </section>
 
 <section class="view" id="v-plan">
@@ -651,9 +663,9 @@ const setSync=(ok,txt)=>{const s=$('#sync');s.className='chip '+(ok?'ok':'warn')
 
 /* ---------- views ---------- */
 const MQ=matchMedia('(max-width:600px)');MQ.addEventListener('change',()=>placeGo());
-const VIEWS=['today','practice','exam','stories','scripts','plan'];
+const VIEWS=['today','practice','exam','level','stories','scripts','plan'];
 const route=()=>{const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'today';
- VIEWS.forEach(n=>{$('#v-'+n).classList.toggle('on',n===v);document.querySelectorAll(`[data-v=${n}]`).forEach(a=>a.classList.toggle('on',n===v))});$('#moreBtn').classList.toggle('on',['stories','scripts','plan'].includes(v))};
+ VIEWS.forEach(n=>{$('#v-'+n).classList.toggle('on',n===v);document.querySelectorAll(`[data-v=${n}]`).forEach(a=>a.classList.toggle('on',n===v))});$('#moreBtn').classList.toggle('on',['level','stories','scripts','plan'].includes(v));if(v==='level'&&typeof renderLevel==='function')renderLevel()};
 {const mb=$('#moreBtn'),mm=$('#moreMenu');mm.addEventListener('beforetoggle',e=>{if(e.newState!=='open')return;if(MQ.matches){const h=$('#nav').getBoundingClientRect().height;Object.assign(mm.style,{top:'auto',left:'12px',right:'12px',bottom:(h+10)+'px'})}else{const r=mb.getBoundingClientRect();Object.assign(mm.style,{top:(r.bottom+6)+'px',left:Math.max(8,Math.min(r.left,innerWidth-188))+'px',right:'auto',bottom:'auto'})}});
  mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mm.hidePopover()));addEventListener('scroll',()=>{if(mm.matches(':popover-open'))mm.hidePopover()},{passive:true});addEventListener('resize',()=>{if(mm.matches(':popover-open'))mm.hidePopover()})}
 addEventListener('hashchange',route);
@@ -669,7 +681,7 @@ function renderToday(){
  const tk=dkey(),todayN=answers.filter(a=>a.day===tk).length;
  $('#sToday').textContent=todayN+'/'+profile.goal;$('#sStreak').textContent=streak();$('#sTotal').textContent=answers.length;
  if(profile.examDate){const [y,m,d]=profile.examDate.split('-').map(Number);const t=new Date();t.setHours(0,0,0,0);const diff=Math.round((new Date(y,m-1,d)-t)/864e5);
-  $('#dday').textContent=diff>0?'D-'+diff:diff===0?'D-DAY':'D+'+(-diff);$('#examLabel').textContent=`시험일 ${y}년 ${m}월 ${d}일 · 목표 ${profile.target||'IH~AL'}`;
+  $('#dday').textContent=diff>0?'D-'+diff:diff===0?'D-DAY':'D+'+(-diff);$('#examLabel').textContent=`시험일 ${y}년 ${m}월 ${d}일 · 목표 ${profile.target||'IH~AL'}${profile.level?' · 현재 '+profile.level:''}`;
  }else{$('#dday').textContent='D-?';$('#examLabel').textContent='My Info → Settings에서 시험일을 정하면 D-day가 표시돼요'}
  const A=answers.filter(a=>a.fb&&LV.includes(a.fb.level));
  const m=catCount(),cm=Math.max(...Object.values(m),1);
@@ -710,7 +722,7 @@ function renderPlan(){if(typeof renderDrive==='function')renderDrive();
  $('#pDate').value=profile.examDate||'';$('#pGoal').value=profile.goal;$('#pRate').value=String(profile.rate);
  $('#topics').innerHTML=SURVEY.map(t=>`<label><input type="checkbox" value="${esc(t)}" ${profile.topics.includes(t)?'checked':''} style="min-height:0"> ${esc(t)}</label>`).join('');
 }
-function render(){renderToday();renderScripts();if(typeof renderMocks==='function'){renderMocks();renderReport()}if(typeof renderTp==='function')renderTp();if(typeof renderPlan2==='function')renderPlan2()}
+function render(){renderToday();renderScripts();if(typeof renderMocks==='function'){renderMocks();renderReport()}if(typeof renderTp==='function')renderTp();if(typeof renderPlan2==='function')renderPlan2();if(typeof renderLevel==='function'&&location.hash==='#level')renderLevel();const w=$('#ltWelcome');if(w)w.hidden=!!(profile.lt||profile.ltSkip||demo)}
 function renderAll(){render();renderStories()}
 
 /* ---------- question sets ---------- */
@@ -784,14 +796,14 @@ $('#exPlay').onclick=()=>$('#listen').click();
 $('#reveal').onclick=()=>{$('#qText').classList.remove('hid');$('#reveal').hidden=true};
 async function stopAll(){stopTimer();$('#avImg').classList.remove('talk');if(tts)try{tts.stop()}catch(e){}if(listening&&dict){try{await dict.stop()}catch(e){}}}
 $('#skip').onclick=async()=>{await stopAll();next()};
-$('#quit').onclick=async()=>{await stopAll();if(S&&S.exam){finishExam();return}S=null;$('#booth').hidden=true;$('#pick').hidden=false;if(setIds.length)showResult()};
-function next(){if(S.exam){if(S.i===6&&!S.exam.adj){examAdjust();return}if(S.i>=S.qs.length-1||S.exam.over){finishExam();return}}if(S.i<S.qs.length-1){S.i++;showQ()}else{const n=setIds.length;S=null;$('#booth').hidden=true;$('#pick').hidden=false;if(n)showResult()}}
+$('#quit').onclick=async()=>{await stopAll();if(S&&S.exam){finishExam();return}const lt=S&&S.lt;S=null;$('#booth').hidden=true;$('#pick').hidden=false;if(lt){location.hash='level';renderLevel();return}if(setIds.length)showResult()};
+function next(){if(S.exam){if(S.i===6&&!S.exam.adj){examAdjust();return}if(S.i>=S.qs.length-1||S.exam.over){finishExam();return}}if(S.i<S.qs.length-1){S.i++;showQ()}else{const n=setIds.length,lt=S.lt;S=null;$('#booth').hidden=true;$('#pick').hidden=false;if(lt){location.hash='level';renderLevel();return}if(n)showResult()}}
 $('#save').onclick=async()=>{
  if(S.done){if(S.topic){const L=tpQs(S.topic),k=L.findIndex(x=>x.id===S.qs[0].id),nx=L[(k+1)%L.length];startSet({name:`${nx.t||nx.c} · ${nx.c}`,qs:[nx],topic:S.topic});return}S=null;$('#booth').hidden=true;$('#pick').hidden=false;renderTp();return}
  const b=$('#save');b.disabled=true;await stopAll();b.disabled=false;
  const q=S.qs[S.i],text=$('#ans').value.trim();if(!text){if(S.exam){toast('받아 적힌 답변이 없어 이 문항은 무응답으로 넘어가요');next();return}toast('받아 적힌 답변이 없어요');return}
  const now=new Date(),a={id:'a'+now.getTime()+Math.floor(Math.random()*1e3),qid:q.id,q:q.q,c:q.c,t:q.t,text,secs,words:words(text),
-  pauses:{n:pauses.length,max:pauses.length?Math.max(...pauses):0,mic:!!dict},day:dkey(now),at:now.getTime(),fb:null};if(S.exam)a.mock=S.exam.id;
+  pauses:{n:pauses.length,max:pauses.length?Math.max(...pauses):0,mic:!!dict},day:dkey(now),at:now.getTime(),fb:null};if(S.exam)a.mock=S.exam.id;if(S.lt)a.lt=S.lt;
  await putAnswer(a);setIds.push(a.id);
  if(sample)enqueue(a.id);
  if(S.qs.length===1){$('#lastFb').innerHTML=sample?`<div class="fb mut duckmsg">${duck('think',{size:46})}<span>채점 중… (10~30초)</span></div>`:'<div class="fb mut">저장했어요. 이 환경에선 AI 채점을 쓸 수 없어요.</div>';watchId=a.id;S.done=true;$('#save').textContent=S.topic?'다음 질문 →':'목록으로';renderQueue()}
@@ -1175,6 +1187,39 @@ function openPlan(on){const box=$('#lvPlan');box.hidden=!on;$('#planBtn').setAtt
 $('#planBtn').onclick=()=>openPlan($('#lvPlan').hidden);$('#plClose').onclick=()=>openPlan(false);
 $('#lvPlan').addEventListener('click',async e=>{const b=e.target.closest('.plb');if(b){planSel=b.dataset.l;renderPlan2();return}
  if(e.target.closest('#plApply')){const L=planSel||profile.target||'IH';profile={...profile,target:L,goal:PLANS[L].day};const ok=await putProfile();toast(ok?`${L} 계획을 적용했어요 · 하루 ${PLANS[L].day}문항`:'저장 실패');planSel=null;render();renderPlan2()}});
+/* ---------- level test ---------- */
+const LTN=5;
+function ltQs(){const ts=shuffle(topicsOn().filter(t=>of('묘사',t).length));const t=i=>ts[i%ts.length];
+ return[of('자기소개')[0],pick(of('묘사',t(0))),pick(of('루틴',t(1)).length?of('루틴',t(1)):of('루틴')),pick(of('과거경험',t(2))),pick(QB.filter(x=>x.c==='롤플레이'&&/ask three/.test(x.q)))].filter(Boolean)}
+function startLt(){if(exBusy())return;if(demo){toast('예시 모드에서는 할 수 없어요');return}const id='lt'+Date.now();
+ profile={...profile,lt:{id,at:Date.now(),method:sample?'ai':'est'},ltSkip:true};putProfile();$('#ltWelcome').hidden=true;
+ startSet({name:`레벨 테스트 · ${LTN}문항`,qs:ltQs(),lt:id})}
+const CONN=/\b(because|so|but|and then|after that|actually|also|however|when|while|which|although|since|first|finally|anyway|on top of that|long story short|for example|i mean)\b/gi;
+function estPts(a){const t=a.text||'',w=a.words||words(t),c=(t.match(CONN)||[]).length;return(w>=160?4:w>=110?3:w>=70?2:w>=35?1:0)+(c>=6?1:c>=3?.5:0)-(a.secs&&a.secs<30?1:0)}
+function ltState(L){const A=answers.filter(a=>a.lt===L.id);if(!A.length)return{A,n:0};
+ if(L.method==='ai'){const g=A.filter(a=>a.fb&&lvIdx(a.fb.level)>=0),wait=A.filter(a=>!a.fb&&!a.fbErr).length;
+  if(wait)return{A,n:A.length,wait,g:g.length};if(!g.length)return{A,n:A.length,fail:true};
+  return{A,n:A.length,level:LV[Math.round(g.reduce((s,a)=>s+lvIdx(a.fb.level),0)/g.length)]}}
+ const p=Math.max(0,A.reduce((s,a)=>s+estPts(a),0)/A.length);return{A,n:A.length,level:p<.75?'IL':p<1.5?'IM1':p<2.25?'IM2':p<3?'IM3':'IH'}}
+const recTarget=l=>{const i=lvIdx(l);return LV[Math.min(lvIdx('AL'),Math.max(lvIdx('IM2'),i+2))]};
+function renderLevel(){if(!$('#v-level'))return;const L=profile.lt,box=$('#ltRes');$('#ltMeth').textContent=sample?'AI가 문항마다 채점해서 평균 등급을 알려줘요.':'이 웹앱에선 AI 채점이 없어서, 말한 양·길이·연결어로 추정한 간이 결과예요. Claude 버전에서 하면 AI가 채점해요.';
+ $('#ltStart').textContent=L?'다시 테스트하기':'레벨 테스트 시작';
+ const H=(profile.ltHist||[]).slice().reverse();$('#ltHist').innerHTML=H.length?H.map(h=>`<div class="lth"><span>${esc(dkey(new Date(h.at)))}</span><span class="small mut">${h.method==='ai'?'AI 채점':'간이 추정'}</span><span class="lv ${esc(h.level)}">${esc(h.level)}</span></div>`).join(''):'<p class="small mut" style="margin:0">아직 기록이 없어요.</p>';
+ if(!L){box.hidden=true;return}const st=ltState(L);box.hidden=false;
+ if(!st.n){box.innerHTML='<p class="mut" style="margin:0">지난 테스트에 저장된 답변이 없어요. 다시 테스트해 주세요.</p>';return}
+ if(st.wait){box.innerHTML=`<div class="duckmsg">${duck('think',{size:56})}<div><b>채점 중이에요 · ${st.g}/${st.n}</b><p class="small mut" style="margin:4px 0 0">문항당 10~30초 걸려요. 이 화면을 열어 두면 끝나는 대로 결과가 나와요.</p></div></div>`;return}
+ if(st.fail){box.innerHTML='<p class="mut" style="margin:0">채점을 받지 못했어요. 잠시 뒤 다시 테스트해 주세요.</p>';return}
+ const lv=st.level,tg=recTarget(lv),P=PLANS[tg]||PLANS.IH,applied=profile.target===tg&&profile.level===lv;
+ if(profile.level!==lv||!(profile.ltHist||[]).some(h=>h.id===L.id)){const hist=(profile.ltHist||[]).filter(h=>h.id!==L.id).concat([{id:L.id,at:L.at,level:lv,method:L.method}]).slice(-10);profile={...profile,level:lv,ltHist:hist};putProfile();renderToday();$('#ltHist').innerHTML=hist.slice().reverse().map(h=>`<div class="lth"><span>${esc(dkey(new Date(h.at)))}</span><span class="small mut">${h.method==='ai'?'AI 채점':'간이 추정'}</span><span class="lv ${esc(h.level)}">${esc(h.level)}</span></div>`).join('')}
+ const rows=st.A.map(a=>{const l=L.method==='ai'?(a.fb&&a.fb.level)||'-':'';return `<div class="ltq"><span class="cat">${esc(a.c)}</span><span class="small">${esc(a.q.length>70?a.q.slice(0,70)+'…':a.q)}</span><span class="small mut">${a.words||0}단어${l?` <span class="lv ${esc(l)}">${esc(l)}</span>`:''}</span></div>`}).join('');
+ box.innerHTML=`<div class="ltTop">${duck('happy',{size:70})}<div><p class="small mut" style="margin:0">지금 예상 수준</p><div class="ltLv">${lv}</div><p style="margin:2px 0 0">추천 목표 <b>${tg}</b> · 하루 ${P.day}문항 · 답변 ${P.len}</p></div></div>
+ <div class="row" style="margin-top:14px">${applied?'<span class="chip">이 계획으로 연습 중이에요</span>':`<button class="pri" id="ltApply">${tg} 계획으로 시작</button>`}<button id="ltOther">다른 목표 보기</button></div>
+ <details style="margin-top:14px"><summary class="small">문항별 보기 (${st.n}문항)</summary><div class="ltqs">${rows}</div></details>`}
+$('#ltStart').onclick=startLt;$('#ltGo').onclick=startLt;
+$('#ltLater').onclick=async()=>{profile={...profile,ltSkip:true};await putProfile();$('#ltWelcome').hidden=true;toast('My Info → Level Test에서 언제든 할 수 있어요')};
+$('#ltRes').addEventListener('click',async e=>{if(e.target.closest('#ltApply')){const tg=recTarget(profile.level);profile={...profile,target:tg,goal:PLANS[tg].day};const ok=await putProfile();toast(ok?`${tg} 계획을 적용했어요 · 하루 ${PLANS[tg].day}문항`:'저장 실패');render()}
+ if(e.target.closest('#ltOther')){location.hash='today';planSel=recTarget(profile.level);$('#lvPlan').hidden=false;$('#planBtn').setAttribute('aria-expanded',true);renderPlan2();setTimeout(()=>$('#lvPlan').scrollIntoView({behavior:'smooth',block:'start'}),50)}});
+$('#ltDuck').innerHTML=duck('talk',{size:64});
 $('#demoBtn').onclick=()=>setDemo(!demo);$('#demoOff').onclick=()=>setDemo(false);
 
 /* ---------- real-exam mock (voice only, 40 min, difficulty, one report) ---------- */
