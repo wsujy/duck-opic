@@ -418,6 +418,11 @@ ul.tips{margin:0;padding-left:1.2em}ul.tips li{margin:6px 0}
   <div id="fileBox" hidden style="margin-top:14px"><h3>기록 파일로 보관하기</h3><p class="small mut" style="margin:4px 0 10px">이 웹앱은 기록을 이 기기 브라우저에 저장해요. 가끔 파일로 내보내 두면 폰을 바꾸거나 브라우저 데이터를 지워도 되살릴 수 있어요.</p>
    <div class="row"><button id="expBtn">기록 내보내기</button><button id="impBtn">기록 가져오기</button><input type="file" id="impFile" accept="application/json,.json" hidden></div></div>
  </div>
+ <div class="panel">
+  <h2>연습 기록 초기화</h2>
+  <p class="small mut">지금까지의 답변 기록과 실전 모의고사 결과를 모두 지워요. 오늘 답변·연속 학습일·유형별 수준이 0부터 다시 시작해요. <b>내 경험, 스크립트 초안, 목표 설정은 그대로 남아요.</b> 지운 기록은 되돌릴 수 없어요.</p>
+  <div class="row"><button id="resetBtn">답변 기록 모두 지우기</button><span class="small mut" id="resetMsg"></span></div>
+ </div>
  <div class="panel small mut">기록은 내 Claude 계정에 저장되어 휴대폰·PC 어디서 열어도 이어집니다. 다른 사람은 내 답변을 볼 수 없습니다.</div>
 </section>
 
@@ -1039,6 +1044,13 @@ function renderDrive(msg){
  $('#fileBox').hidden=!(useLocal&&window.__oripickStandalone);$('#dMsg').textContent=msg||(!has?(window.__oripickStandalone?'웹앱 버전에선 Drive 연동이 아직 없어요. 아래에서 기록을 파일로 보관하세요.':'이 화면에선 Drive 연동을 쓸 수 없어요. claude.ai에서 로그인한 채로 열어 주세요.'):profile.lastBackup?`마지막 백업: ${stamp(profile.lastBackup)}`:'아직 백업하지 않았어요.');
  const tb=$('#dToday');if(tb)tb.textContent=has&&profile.lastBackup?`Drive 백업 ${stamp(profile.lastBackup)}`:'';}
 $('#dBtn').onclick=()=>backup(false);
+$('#resetBtn').onclick=async e=>{const b=e.currentTarget;if(demoBlock())return;if(S){toast('연습을 끝낸 뒤에 지워 주세요');return}
+ const nA=answers.length,nM=mocks.length;if(!nA&&!nM){$('#resetMsg').textContent='지울 기록이 없어요.';return}
+ if(!b.dataset.sure){b.dataset.sure=1;b.textContent=`정말 지울까요? (답변 ${nA}개 · 모의고사 ${nM}회)`;b.classList.add('rec');setTimeout(()=>{delete b.dataset.sure;b.textContent='답변 기록 모두 지우기';b.classList.remove('rec')},6000);return}
+ delete b.dataset.sure;b.textContent='답변 기록 모두 지우기';b.classList.remove('rec');b.disabled=true;
+ const A=answers.map(x=>x.id),M=mocks.map(x=>x.id);answers=[];mocks=[];repId=null;$('#examRep').hidden=true;
+ let fail=0;if(useLocal)saveLocal();else{const r=await Promise.allSettled([...A.map(id=>col().doc(id).delete()),...M.map(id=>lcol('mocks').doc(id).delete())]);fail=r.filter(x=>x.status==='rejected').length}
+ b.disabled=false;renderAll();$('#resetMsg').textContent=fail?`${fail}개는 지우지 못했어요. 다시 눌러 주세요.`:'초기화했어요. 처음부터 다시 시작해요!';toast(fail?'일부 삭제 실패':'답변 기록을 지웠어요')};
 $('#expBtn').onclick=()=>{if(demo){toast('예시 모드에선 내보낼 수 없어요');return}const blob=new Blob([JSON.stringify({app:'oripick',v:1,at:Date.now(),answers,stories,drafts,mocks,profile},null,1)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`오리픽-기록-${dkey()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('기록 파일을 내려받았어요')};
 $('#impBtn').onclick=()=>{if(demo){toast('예시를 끄고 가져와 주세요');return}$('#impFile').click()};
