@@ -465,6 +465,12 @@ ul.tips{margin:0;padding-left:1.2em}ul.tips li{margin:6px 0}
    <div class="row"><button id="expBtn">기록 내보내기</button><button id="impBtn">기록 가져오기</button><input type="file" id="impFile" accept="application/json,.json" hidden></div></div>
  </div>
  <div class="panel">
+  <h2>쿠폰 입력</h2>
+  <p class="small mut">받은 쿠폰 코드를 넣으면 식빵이 들어와요. 코드 하나는 한 번만 쓸 수 있어요.</p>
+  <div class="row"><input id="cpIn" placeholder="쿠폰 코드" autocomplete="off" autocapitalize="off" spellcheck="false" style="flex:1;min-width:0"><button id="cpBtn">사용하기</button></div>
+  <div class="small" id="cpMsg" style="margin-top:6px;min-height:1.2em"></div>
+ </div>
+ <div class="panel">
   <h2>연습 기록 초기화</h2>
   <p class="small mut">지금까지의 답변 기록과 실전 모의고사 결과를 모두 지워요. 오늘 답변·연속 학습일·유형별 수준이 0부터 다시 시작해요. <b>내 경험, 스크립트 초안, 목표 설정은 그대로 남아요.</b> 지운 기록은 되돌릴 수 없어요.</p>
   <div class="row"><button id="resetBtn">답변 기록 모두 지우기</button><span class="small mut" id="resetMsg"></span></div>
@@ -1365,11 +1371,15 @@ $('#gRates').textContent=`S ${Math.round(RATE.S*100)}% · A ${Math.round(RATE.A*
 let gInited=false;async function gInit(){if(demo||gInited)return;gInited=true;const g=G();if(!g.welcome){g.welcome=1;g.bread+=10;await saveG();renderQStrip();renderDuckRoom();toast('첫 선물로 식빵 10개를 받았어요! My Info → My Duck에서 오리알을 깨 보세요')}
  await giftCheck()}
 const GIFTS={'196e16dd965516a593ba5aa8b36b65e47e9cd9369c32469e293ed8ab1f56e5c8':100};
-async function giftCheck(){try{const m=(location.search+location.hash).match(/[?&#]gift=([\w-]+)/);if(!m)return;const code=m[1];
- history.replaceState(null,'',location.pathname+location.hash.replace(/[?&]?gift=[\w-]+/,''));
+async function redeem(raw){const code=String(raw||'').normalize('NFC').trim().toLowerCase();if(!code)return{ok:0,msg:'쿠폰 코드를 입력해 주세요'};
  const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code)))].map(b=>b.toString(16).padStart(2,'0')).join('');
- const n=GIFTS[h],g=G();g.gifts=g.gifts||[];if(!n){toast('선물 코드가 맞지 않아요');return}if(g.gifts.includes(h.slice(0,12))){toast('이미 받은 선물이에요');return}
- g.gifts.push(h.slice(0,12));g.bread+=n;await saveG();renderQStrip();renderDuckRoom();toast(`🍞 선물 도착! 식빵 ${n}개를 받았어요`)}catch(e){}}
+ const n=GIFTS[h],g=G();g.gifts=g.gifts||[];if(!n)return{ok:0,msg:'없는 쿠폰 코드예요. 철자를 확인해 주세요'};if(g.gifts.includes(h.slice(0,12)))return{ok:0,msg:'이미 사용한 쿠폰이에요'};
+ g.gifts.push(h.slice(0,12));g.bread+=n;await saveG();renderQStrip();renderDuckRoom();return{ok:1,n,msg:`🍞 식빵 ${n}개를 받았어요!`}}
+async function giftCheck(){try{const m=(location.search+location.hash).match(/[?&#]gift=([^&#]+)/);if(!m)return;
+ history.replaceState(null,'',location.pathname+location.hash.replace(/[?&]?gift=[^&#]+/,''));
+ const r=await redeem(decodeURIComponent(m[1]));toast(r.ok?'🍞 선물 도착! '+r.msg.slice(3):r.msg)}catch(e){}}
+{const run=async()=>{const b=$('#cpBtn'),m=$('#cpMsg');b.disabled=true;try{const r=await redeem($('#cpIn').value);m.textContent=r.msg;m.style.color=r.ok?'var(--coral)':'';if(r.ok){$('#cpIn').value='';toast(r.msg)}}catch(e){m.textContent='쿠폰을 확인하지 못했어요. 잠시 뒤 다시 해 주세요'}b.disabled=false};
+ $('#cpBtn').onclick=run;$('#cpIn').addEventListener('keydown',e=>{if(e.key==='Enter')run()})}
 document.querySelector('.eggs .e1').innerHTML=EGG('#fff7e3','#f2c27b');document.querySelector('.eggs .e2').innerHTML=EGG('#e8f6ef','#7fcbb0');document.querySelector('.eggs .e3').innerHTML=EGG('#fde7ee','#f3a3bb');
 $('#ltDuck').innerHTML=duck('talk',{size:64});
 $('#demoBtn').onclick=()=>setDemo(!demo);$('#demoOff').onclick=()=>setDemo(false);
