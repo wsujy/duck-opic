@@ -1370,7 +1370,7 @@ $('#qStrip').onclick=()=>{location.hash='duck'};
 $('#gRates').textContent=`S ${Math.round(RATE.S*100)}% · A ${Math.round(RATE.A*100)}% · B ${Math.round(100-(RATE.S+RATE.A)*100)}% · ${PITY}번째 S 확정(반천장: 픽업 50%, 픽뚫이면 다음 S 픽업 확정) · 10연은 A 이상 1개 보장`;
 let gInited=false;async function gInit(){if(demo||gInited)return;gInited=true;const g=G();if(!g.welcome){g.welcome=1;g.bread+=10;await saveG();renderQStrip();renderDuckRoom();toast('첫 선물로 식빵 10개를 받았어요! My Info → My Duck에서 오리알을 깨 보세요')}
  await giftCheck()}
-const GIFTS={'196e16dd965516a593ba5aa8b36b65e47e9cd9369c32469e293ed8ab1f56e5c8':100};
+const GIFTS={'196e16dd965516a593ba5aa8b36b65e47e9cd9369c32469e293ed8ab1f56e5c8':100,'9f99b016bfe640148549af7429ed86fe22642b65affbf7cc74545dec83a8c4bd':10};
 async function redeem(raw){const code=String(raw||'').normalize('NFC').trim().toLowerCase();if(!code)return{ok:0,msg:'쿠폰 코드를 입력해 주세요'};
  const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code)))].map(b=>b.toString(16).padStart(2,'0')).join('');
  const n=GIFTS[h],g=G();g.gifts=g.gifts||[];if(!n)return{ok:0,msg:'없는 쿠폰 코드예요. 철자를 확인해 주세요'};if(g.gifts.includes(h.slice(0,12)))return{ok:0,msg:'이미 사용한 쿠폰이에요'};
