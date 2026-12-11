@@ -1346,7 +1346,7 @@ function applyLook(){const eq=(profile.g&&profile.g.eq)||{},key=JSON.stringify(e
  const s=eq.s&&GBY[eq.s],r=document.documentElement.style;
  if(s){const t=s.theme;r.setProperty('--band',`light-dark(${t.band},${t.bandD})`);r.setProperty('--coral',`light-dark(${t.coral},${t.coralD})`);r.setProperty('--bg',`light-dark(${t.bg},#15130f)`);r.setProperty('--butter',t.band);document.querySelector('meta[name=theme-color]')?.setAttribute('content',t.band)}
  else{['--band','--coral','--bg','--butter'].forEach(k=>r.removeProperty(k));document.querySelector('meta[name=theme-color]')?.setAttribute('content','#f8df98')}
- const lg=document.querySelector('.logo');if(lg)lg.innerHTML=duckBadge(58,s?s.badge:'#1f1b27','dkh',false);
+ const lg=document.querySelector('.logo>svg');if(lg)lg.outerHTML=duckBadge(58,s?s.badge:'#1f1b27','dkh',false);
  const ld=$('#ltDuck');if(ld)ld.innerHTML=duck('talk',{size:64});const pd=$('#pickDuck');if(pd)pd.innerHTML=duck('talk',{size:60});document.querySelectorAll('#recDuck').forEach(x=>{x.dataset.on=''})}
 function equip(id){const g=G(),x=GBY[id];if(!x||!g.own[id])return;const e={...g.eq};
  if(x.g==='S')e.s=e.s===id?null:id;else if(x.g==='A')e[x.slot]=e[x.slot]===id?null:id;else e.color=e.color===id?null:id;
