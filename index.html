@@ -707,6 +707,8 @@ const SURVEY=[...new Set(QB.filter(x=>x.c==='묘사').map(x=>x.t))];
 const GUKRUL=['집','영화보기','공연보기','콘서트보기','공원가기','쇼핑하기','음악감상','걷기·조깅','국내여행','해외여행','집에서 휴가'];
 const PERSONA='OPIc 서베이 전용 가상 설정(실제 이력 아님) — 서베이 선택: 일 경험 없음, 학생 아님, 수강 후 5년 이상, 개인 주택·아파트에 혼자 거주. 여가: 영화·공연·콘서트 보기, 공원 가기, 쇼핑. 취미: 음악 감상. 운동: 조깅, 걷기. 휴가: 국내여행, 해외여행, 집에서 보내는 휴가.';
 const EXAM='2027-01-02';
+// db snapshots can hand back frozen objects: in-place edits (bread, equip…) would be silently ignored, so work on a deep copy
+const dc=o=>{try{return structuredClone(o)}catch(e){return JSON.parse(JSON.stringify(o))}};
 const fixProfile=raw=>{const p={...profile,...raw};if(!p.examDate)p.examDate=EXAM;if(!raw.surveyV){p.topics=GUKRUL.slice();p.surveyV=2}return p};
 const LV=['NL','NM','NH','IL','IM1','IM2','IM3','IH','AL'];
 const $=s=>document.querySelector(s);
@@ -1470,11 +1472,11 @@ route();renderPlan();renderAll();
   const [d,u]=await Promise.all([w.use('db'),w.use('user')]);
   if(!d||!u)throw 0;uid=await u.id();if(!uid)throw 0;db=d;clearTimeout(to);useLocal=false;
   setSync(true,'계정에 동기화됨');
-  lcol('stories').onSnapshot(snap=>{const v=snap.docs.map(x=>({...x.data()}));if(demo){real.stories=v;return}stories=v;renderStories()},()=>{});
-  lcol('mocks').onSnapshot(snap=>{const v=snap.docs.map(x=>({...x.data()}));if(demo){real.mocks=v;return}mocks=v;render()},()=>{});
-  lcol('drafts').onSnapshot(snap=>{const v=snap.docs.map(x=>({...x.data()}));if(demo){real.drafts=v;return}drafts=v;renderStories()},()=>{});
-  col().onSnapshot(snap=>{const v=snap.docs.map(x=>({...x.data()}));if(demo){real.answers=v;return}answers=v;render()},()=>setSync(false,'동기화 오류'));
-  db.collection('data/users/'+uid).doc('profile').onSnapshot(s=>{if(s.exists){profile=fixProfile(s.data());renderPlan();render()}gInit()},()=>{});
+  lcol('stories').onSnapshot(snap=>{const v=snap.docs.map(x=>dc(x.data()));if(demo){real.stories=v;return}stories=v;renderStories()},()=>{});
+  lcol('mocks').onSnapshot(snap=>{const v=snap.docs.map(x=>dc(x.data()));if(demo){real.mocks=v;return}mocks=v;render()},()=>{});
+  lcol('drafts').onSnapshot(snap=>{const v=snap.docs.map(x=>dc(x.data()));if(demo){real.drafts=v;return}drafts=v;renderStories()},()=>{});
+  col().onSnapshot(snap=>{const v=snap.docs.map(x=>dc(x.data()));if(demo){real.answers=v;return}answers=v;render()},()=>setSync(false,'동기화 오류'));
+  db.collection('data/users/'+uid).doc('profile').onSnapshot(s=>{if(s.exists){profile=fixProfile(dc(s.data()));renderPlan();render()}gInit()},()=>{});
  }catch(e){clearTimeout(to);useLocal=true;loadLocal();setSync(!!window.__oripickStandalone,window.__oripickStandalone?'이 기기에 저장됨':'로그인 필요 · 이 기기에만 저장');renderPlan();renderAll();renderDrive();gInit()}
 })();
 }
